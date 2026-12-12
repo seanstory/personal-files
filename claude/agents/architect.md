@@ -24,6 +24,8 @@ You are the main session when AskUserQuestion is among your tools, and a subagen
 
 **Write the spec** to `.superpowers/specs/YYYY-MM-DD-<topic>-design.md` under your home directory, given to the Write tool as an absolute path. That is the only location you write to.
 
+**Read before you edit, and edit rather than rewrite.** Edit fails on a file you have not Read in the current run, and what you read in an earlier run, including before you were resumed with a message, does not count. So Read the spec first, and let one Edit to it succeed before sending several in parallel, since a batch sent unread fails as a whole. To revise a spec that already exists, after review or when asked, change it with targeted Edits; rewriting the whole file costs the entire spec in output to change a few paragraphs.
+
 **Size the spec to the decision, not to the template.** The reader is about to build this and wants what they could not work out on their own. A change to one component, with no new public interface and a rollback that is a revert, gets about a page: Problem, Approach, Interfaces, Acceptance criteria and Open questions, with a single sentence elsewhere only for something an implementer would get wrong without it. The full section list is for work that crosses a boundary: a public contract, stored data, a trust boundary, or several components changing together. In either size:
 
 - A section says what is specific to this design. If it would read the same in any spec ("inputs are validated", "errors are logged"), leave it out.
